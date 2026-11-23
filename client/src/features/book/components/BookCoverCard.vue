@@ -227,6 +227,8 @@ const isMissing = computed(() => props.book.status === 'missing')
 const showMobileOverlay = ref(false)
 /** An open dock menu blocks the pointer from the page, so without this the card would lose its hover and slide the menu with it. */
 const dockMenuOpen = ref(false)
+/** Fork: the dock menu's open state, shared with the hover panel so right-click can open it. */
+const menuOpen = ref(false)
 const revealPinned = computed(() => showMobileOverlay.value || dockMenuOpen.value)
 const showHoverBlur = computed(() => !props.selectionMode && (coverHovered.value || coverFocused.value || revealPinned.value))
 const root = ref<HTMLElement | null>(null)
@@ -397,6 +399,19 @@ function handleContextMenu(event: MouseEvent) {
   const target = event.target
   if (target instanceof Element && target.closest('a[href]')) return
   event.preventDefault()
+  // Fork: the hover state shows only the title, so with a mouse right-click is how the actions menu opens.
+  // A held touch fires contextmenu on some browsers; that hold reveals the dock instead.
+  if (props.selectionMode || showBelowCoverLabelArea.value) return
+  if ('pointerType' in event && (event as PointerEvent).pointerType === 'touch') return
+  // Open once the button is up: a menu that appears under a pressed button takes the release as a click on an item.
+  if (event.buttons === 0) openDockMenu()
+  else window.addEventListener('pointerup', openDockMenu, { once: true })
+}
+
+/** Fork: opening the menu from outside the dock pins the card the same way the dock's own trigger does. */
+function openDockMenu() {
+  menuOpen.value = true
+  handleDockMenuOpenChange(true)
 }
 
 function handleClickOutside(event: MouseEvent) {
@@ -460,6 +475,9 @@ function handleDockMenuCloseAutoFocus() {
 function releaseDockMenu() {
   dockMenuOpen.value = false
 }
+
+// Fork: with the dock out of sight on hover the title has room for more lines; square covers stay shorter.
+const hoverTitleLines = computed(() => (effectiveCoverAspectRatio.value === '1/1' ? 2 : 4))
 
 const showBelowCoverLabelArea = computed(() => props.showLabel && cardInfoMode.value === 'below-cover')
 
@@ -751,6 +769,9 @@ const secondaryLabelLocation = computed(() => (props.selectionMode ? null : reso
               :author="authorLine"
               :show-menu="!showBelowCoverLabelArea"
               :menu-label="menuLabel"
+              :dock-hidden="!showMobileOverlay"
+              :title-lines="hoverTitleLines"
+              v-model:menu-open="menuOpen"
               @primary="handleDockPrimary"
               @quick-view="openQuickView"
               @author="openAuthorBrowse"
