@@ -147,7 +147,7 @@ function handleNotificationNavigate() {
           @navigate="handleNotificationNavigate"
         />
 
-        <Tooltip>
+        <Tooltip v-if="false">
           <DropdownMenu>
             <TooltipTrigger as-child>
               <DropdownMenuTrigger as-child>
@@ -189,8 +189,8 @@ function handleNotificationNavigate() {
           <TooltipContent :side="tooltipSide">{{ t('components.appHeader.help') }}</TooltipContent>
         </Tooltip>
 
-        <SidebarAppearanceMenu :control-class="controlClass" :is-mobile="isMobile" :is-rail="isRail" :anchor="dockRef" />
-        <SidebarLanguageMenu :control-class="controlClass" :is-mobile="isMobile" :is-rail="isRail" :anchor="dockRef" />
+        <SidebarAppearanceMenu v-if="false" :control-class="controlClass" :is-mobile="isMobile" :is-rail="isRail" :anchor="dockRef" />
+        <SidebarLanguageMenu v-if="false" :control-class="controlClass" :is-mobile="isMobile" :is-rail="isRail" :anchor="dockRef" />
 
         <Tooltip>
           <TooltipTrigger as-child>
