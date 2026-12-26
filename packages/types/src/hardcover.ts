@@ -13,7 +13,8 @@ export interface HardcoverSettings {
   autoSyncOnStatusChange: boolean;
   autoSyncOnProgressUpdate: boolean;
   autoSyncOnRatingChange: boolean;
-  syncQuotes: boolean;
+  /** Fork-only (patch/40). Optional so upstream code and fixtures that build settings without it stay valid; absent means off. */
+  syncQuotes?: boolean;
   privacySettingId: number;
   /** Books in these libraries never sync unless included one by one. */
   excludedLibraryIds: number[];

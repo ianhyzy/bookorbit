@@ -36,7 +36,7 @@ onMounted(async () => {
     form.autoSyncOnStatusChange = settings.value.autoSyncOnStatusChange
     form.autoSyncOnProgressUpdate = settings.value.autoSyncOnProgressUpdate
     form.autoSyncOnRatingChange = settings.value.autoSyncOnRatingChange
-    form.syncQuotes = settings.value.syncQuotes
+    form.syncQuotes = settings.value.syncQuotes ?? false
     form.privacySettingId = settings.value.privacySettingId
     form.excludedLibraryIds = [...(settings.value.excludedLibraryIds ?? [])]
   }
